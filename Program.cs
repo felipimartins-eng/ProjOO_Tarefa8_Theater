@@ -58,6 +58,7 @@ namespace Tarefa6
         public override void SetData(float newData)
         {
             this.data = newData;
+            notifyObservers();
         }
     }
 
@@ -84,7 +85,7 @@ namespace Tarefa6
         static void Main(string[] args)
         {
             List<NodoPCD> nodos = new List<NodoPCD>();
-            List<ObserverCelsius> leitores = new List<ObserverCelsius>(); // lista de Observer que aceite qualquer observer-termometro, seja em Celsius, Kelvin ou Fahrenheit
+            List<Observer> leitores = new List<Observer>(); // lista de Observer que aceite qualquer observer-termometro, seja em Celsius, Kelvin ou Fahrenheit
             var stateList = new List<string> // pedi pra uma IA listar um por um
             {
                 "Acre",
@@ -134,12 +135,11 @@ namespace Tarefa6
 
             foreach (NodoPCD myNode in nodos)
             {
-                myNode.SetData(myNode.GetData() + 1f);
-                foreach (ObserverCelsius myObs in leitores)
+                foreach (Observer myObs in leitores)
                 {
                     myNode.addObserver(myObs);
                 }
-                myNode.notifyObservers();
+                myNode.SetData(myNode.GetData() + 1f);
             }
 
 
